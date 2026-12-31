@@ -11,8 +11,6 @@
 
 :root {
   --bg: #160b10;
-  --wine: #481d2b;
-  --wine2: #672b3c;
   --cream: #f2e5d5;
   --muted: #bda5a2;
   --gold: #c9a477;
@@ -23,9 +21,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 50% 0%, #49202e 0%, transparent 55%),
-    var(--bg);
+  background: radial-gradient(ellipse at 50% 0%, #49202e 0%, transparent 55%), var(--bg);
   color: var(--cream);
   font-family: 'DM Sans', sans-serif;
 }
@@ -40,7 +36,8 @@ button { font: inherit; cursor: pointer; }
 }
 
 .screen.active { display: block; }
-.screen.home.active {
+
+#home.active, #welcome.active {
   display: flex;
   flex-direction: column;
 }
@@ -200,24 +197,11 @@ h1 {
   margin-bottom: 15px;
 }
 
-.memory-date {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.memory h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 25px;
-  font-weight: 500;
-  margin: 12px 0 8px;
-}
-
 .memory p {
   color: #cbb8b6;
-  font-size: 12px;
-  line-height: 1.9;
-  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 2;
+  margin: 0 0 18px;
 }
 
 .memory img, .memory video {
@@ -256,13 +240,6 @@ h1 {
   line-height: 1.2;
 }
 
-.letter-card p {
-  color: #cbb8b6;
-  font-size: 13px;
-  line-height: 2;
-  margin-bottom: 20px;
-}
-
 .letter-card .gold {
   color: var(--gold);
 }
@@ -275,28 +252,22 @@ h1 {
 
 <body>
 
-<!-- WELCOME SCREEN -->
+<!-- WELCOME -->
 <section id="welcome" class="screen active home">
-
   <div class="eyebrow">A NEW YEAR SURPRISE</div>
   <div class="heart">♡</div>
-
   <h1>a little<br>world of us.</h1>
-
   <p class="subtitle">
     three years, countless memories,<br>
     and one favourite person.
   </p>
-
   <button class="enter" onclick="showScreen('home')">
     enter our little world →
   </button>
-
   <div class="footer">MADE WITH LOVE · JUST FOR YOU</div>
-
 </section>
 
-<!-- MAIN FOLDERS -->
+<!-- HOME -->
 <section id="home" class="screen">
 
   <div class="header">
@@ -350,11 +321,9 @@ h1 {
 
 </section>
 
-<!-- MEMORY GALLERY -->
+<!-- GALLERY -->
 <section id="gallery" class="screen">
-
   <div class="memories">
-
     <button class="back" onclick="showScreen('home')">
       ← back to our folders
     </button>
@@ -366,14 +335,11 @@ h1 {
     </div>
 
     <div id="memoryList"></div>
-
   </div>
-
 </section>
 
-<!-- NEW SECRET LETTER -->
+<!-- THE NEW LETTER -->
 <section id="letter" class="screen">
-
   <div class="memories">
 
     <button class="back" onclick="showScreen('home')">
@@ -434,16 +400,12 @@ h1 {
       </p>
 
     </div>
-
   </div>
-
 </section>
 
 <!-- JAVASCRIPT -->
 <script>
-
 const folders = {
-
   best: {
     title: "my cutie",
     subtitle: "A little collection of my favourite girl. ♡",
@@ -482,17 +444,11 @@ const folders = {
       "IMG-20261224-WA0005.jpg"
     ]
   }
-
 };
 
 function showScreen(id) {
-
   const target = document.getElementById(id);
-
-  if (!target) {
-    console.error("Screen not found:", id);
-    return;
-  }
+  if (!target) return;
 
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
@@ -500,13 +456,10 @@ function showScreen(id) {
 
   target.classList.add("active");
   window.scrollTo(0, 0);
-
 }
 
 function openFolder(id) {
-
   const folder = folders[id];
-
   if (!folder) return;
 
   document.getElementById("galleryTitle").textContent = folder.title;
@@ -516,15 +469,11 @@ function openFolder(id) {
   list.innerHTML = "";
 
   folder.files.forEach((filename, index) => {
-
     const card = document.createElement("div");
     card.className = "memory";
 
     const isVideo = /\.(mp4|webm|mov)$/i.test(filename);
-
-    const media = document.createElement(
-      isVideo ? "video" : "img"
-    );
+    const media = document.createElement(isVideo ? "video" : "img");
 
     media.src = "./" + encodeURIComponent(filename);
     media.style.width = "100%";
@@ -542,22 +491,17 @@ function openFolder(id) {
     }
 
     const caption = document.createElement("p");
-
     caption.textContent = isVideo
       ? "a little moment to replay ♡"
       : "a memory worth keeping ♡";
 
     card.appendChild(media);
     card.appendChild(caption);
-
     list.appendChild(card);
-
   });
 
   showScreen("gallery");
-
 }
-
 </script>
 
 </body>
