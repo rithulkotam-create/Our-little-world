@@ -18,9 +18,7 @@
   --gold: #c9a477;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -32,10 +30,7 @@ body {
   font-family: 'DM Sans', sans-serif;
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
-}
+button { font: inherit; cursor: pointer; }
 
 .screen {
   display: none;
@@ -44,27 +39,18 @@ button {
   animation: appear .5s ease;
 }
 
-.screen.active {
-  display: block;
-}
-
+.screen.active { display: block; }
 .screen.home.active {
   display: flex;
+  flex-direction: column;
 }
 
 @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .home {
-  flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
@@ -104,9 +90,7 @@ h1 {
 }
 
 @keyframes pulse {
-  50% {
-    transform: scale(1.2);
-  }
+  50% { transform: scale(1.2); }
 }
 
 .enter, .back {
@@ -233,19 +217,14 @@ h1 {
   color: #cbb8b6;
   font-size: 12px;
   line-height: 1.9;
-  margin: 0;
+  margin: 0 0 12px;
 }
 
-.placeholder {
-  border: 1px dashed #80515d;
-  color: #bfa3a4;
-  background: #321b25;
-  border-radius: 12px;
-  padding: 30px 15px;
-  text-align: center;
-  margin-bottom: 15px;
-  font-size: 12px;
-  line-height: 1.8;
+.memory img, .memory video {
+  width: 100%;
+  display: block;
+  border-radius: 10px;
+  margin-bottom: 12px;
 }
 
 .closing {
@@ -259,6 +238,7 @@ h1 {
 .secret {
   text-align: center;
   margin-top: 45px;
+  padding-bottom: 25px;
 }
 
 .secret p {
@@ -273,30 +253,31 @@ h1 {
 
 .letter-card h2 {
   font-size: 35px;
+  line-height: 1.2;
 }
 
 .letter-card p {
   color: #cbb8b6;
   font-size: 13px;
   line-height: 2;
+  margin-bottom: 20px;
 }
 
 .letter-card .gold {
   color: var(--gold);
 }
 
-@media (min-width: 600px) {
-  .screen {
-    padding-top: 65px;
-  }
+@media(min-width:600px) {
+  .screen { padding-top: 65px; }
 }
 </style>
 </head>
 
 <body>
 
-<!-- WELCOME -->
+<!-- WELCOME SCREEN -->
 <section id="welcome" class="screen active home">
+
   <div class="eyebrow">A NEW YEAR SURPRISE</div>
   <div class="heart">♡</div>
 
@@ -307,11 +288,12 @@ h1 {
     and one favourite person.
   </p>
 
-  <button class="enter" type="button" onclick="showScreen('home')">
+  <button class="enter" onclick="showScreen('home')">
     enter our little world →
   </button>
 
   <div class="footer">MADE WITH LOVE · JUST FOR YOU</div>
+
 </section>
 
 <!-- MAIN FOLDERS -->
@@ -325,10 +307,10 @@ h1 {
       Take your time looking through them. ♡
     </p>
   </div>
-  
+
   <div class="folders">
 
-    <button class="folder" type="button" onclick="openFolder('best')">
+    <button class="folder" onclick="openFolder('best')">
       <span class="folder-icon">♡</span>
       <span>
         <span class="folder-title">my cutie</span>
@@ -337,7 +319,7 @@ h1 {
       <span class="arrow">↗</span>
     </button>
 
-    <button class="folder" type="button" onclick="openFolder('meet')">
+    <button class="folder" onclick="openFolder('meet')">
       <span class="folder-icon">🎞</span>
       <span>
         <span class="folder-title">the days we met</span>
@@ -346,7 +328,7 @@ h1 {
       <span class="arrow">↗</span>
     </button>
 
-    <button class="folder" type="button" onclick="openFolder('crazy')">
+    <button class="folder" onclick="openFolder('crazy')">
       <span class="folder-icon">✧</span>
       <span>
         <span class="folder-title">crazy things</span>
@@ -361,7 +343,7 @@ h1 {
 
   <div class="secret">
     <p>psst... there's one more thing.</p>
-    <button class="enter" type="button" onclick="showScreen('letter')">
+    <button class="enter" onclick="showScreen('letter')">
       a little surprise for you ♡
     </button>
   </div>
@@ -370,28 +352,31 @@ h1 {
 
 <!-- MEMORY GALLERY -->
 <section id="gallery" class="screen">
+
   <div class="memories">
 
-    <button class="back" type="button" onclick="showScreen('home')">
+    <button class="back" onclick="showScreen('home')">
       ← back to our folders
     </button>
 
     <div class="header">
       <div class="eyebrow">A PIECE OF US</div>
-      <h2 id="galleryTitle">best moments</h2>
+      <h2 id="galleryTitle"></h2>
       <p id="gallerySubtitle"></p>
     </div>
 
     <div id="memoryList"></div>
 
   </div>
+
 </section>
 
-<!-- SECRET LETTER -->
+<!-- NEW SECRET LETTER -->
 <section id="letter" class="screen">
+
   <div class="memories">
 
-    <button class="back" type="button" onclick="showScreen('home')">
+    <button class="back" onclick="showScreen('home')">
       ← back to our little world
     </button>
 
@@ -402,42 +387,63 @@ h1 {
 
     <div class="memory letter-card">
 
-      <p class="gold">TO MY FAVOURITE PERSON,</p>
-
-      <h2>my dearest Hasini,</h2>
+      <h2>My dearest BB, ❤️</h2>
 
       <p>
-        Three years, countless memories, and so many little
-        moments that I wish I could live through again.
-        Every picture and every video here holds a story
-        that means something to me.
+        Three years. Just think about it. We've made so many memories,
+        had countless laughs, silly fights, little arguments and moments
+        that I'll always carry with me.
       </p>
 
       <p>
-        As we step into another year, I don't know what
-        everything will look like, but I know that these
-        memories will always have a special place in my heart.
+        Sometimes I wish I could go back and relive some of those days,
+        even the smallest ones. Because when it's with you, even ordinary
+        moments become special.
       </p>
 
       <p>
-        Thank you for being a part of my story.
-        Here's to more memories, more laughter and
-        countless little moments together.
+        I know we aren't perfect, and we won't always have everything
+        figured out. But through all the ups and downs, you have remained
+        someone incredibly special to me.
       </p>
 
-      <h2 class="gold">Happy New Year, my love. ♡</h2>
+      <p>
+        I don't know what this new year has waiting for us, but I hope
+        it brings us more reasons to smile, more memories to make,
+        more silly moments and many more days together.
+      </p>
+
+      <p>
+        Thank you for being my favourite person, my happiness and such
+        a beautiful part of my life.
+      </p>
+
+      <p>
+        If there's one thing I want you to know, it's that I would
+        choose you all over again.
+      </p>
+
+      <h2 class="gold">Happy New Year, my love. ❤️</h2>
+
+      <p>
+        Here's to us, and to all the little moments yet to come.
+      </p>
 
       <p style="text-align:right; margin-top:25px;">
-        yours, always.
+        i love you, always. ♡
       </p>
 
     </div>
+
   </div>
+
 </section>
 
-<!-- JAVASCRIPT: KEEP THIS AT THE BOTTOM -->
+<!-- JAVASCRIPT -->
 <script>
+
 const folders = {
+
   best: {
     title: "my cutie",
     subtitle: "A little collection of my favourite girl. ♡",
@@ -476,12 +482,17 @@ const folders = {
       "IMG-20261224-WA0005.jpg"
     ]
   }
+
 };
 
 function showScreen(id) {
+
   const target = document.getElementById(id);
 
-  if (!target) return;
+  if (!target) {
+    console.error("Screen not found:", id);
+    return;
+  }
 
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
@@ -489,9 +500,11 @@ function showScreen(id) {
 
   target.classList.add("active");
   window.scrollTo(0, 0);
+
 }
 
 function openFolder(id) {
+
   const folder = folders[id];
 
   if (!folder) return;
@@ -503,11 +516,15 @@ function openFolder(id) {
   list.innerHTML = "";
 
   folder.files.forEach((filename, index) => {
+
     const card = document.createElement("div");
     card.className = "memory";
 
     const isVideo = /\.(mp4|webm|mov)$/i.test(filename);
-    const media = document.createElement(isVideo ? "video" : "img");
+
+    const media = document.createElement(
+      isVideo ? "video" : "img"
+    );
 
     media.src = "./" + encodeURIComponent(filename);
     media.style.width = "100%";
@@ -525,15 +542,23 @@ function openFolder(id) {
     }
 
     const caption = document.createElement("p");
+
     caption.textContent = isVideo
       ? "a little moment to replay ♡"
       : "a memory worth keeping ♡";
 
     card.appendChild(media);
     card.appendChild(caption);
+
     list.appendChild(card);
+
   });
 
   showScreen("gallery");
+
 }
+
 </script>
+
+</body>
+</html>
