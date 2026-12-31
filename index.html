@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Little World of Us ❤️</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
 
@@ -17,7 +18,9 @@
   --gold: #c9a477;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -29,24 +32,38 @@ body {
   font-family: 'DM Sans', sans-serif;
 }
 
-button { font: inherit; }
+button {
+  font: inherit;
+  cursor: pointer;
+}
 
 .screen {
   display: none;
   min-height: 100vh;
   padding: 55px 22px 40px;
-  animation: appear .6s ease;
+  animation: appear .5s ease;
 }
 
-.screen.active { display: block; }
+.screen.active {
+  display: block;
+}
+
+.screen.home.active {
+  display: flex;
+}
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .home {
-  display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -87,7 +104,9 @@ h1 {
 }
 
 @keyframes pulse {
-  50% { transform: scale(1.2); }
+  50% {
+    transform: scale(1.2);
+  }
 }
 
 .enter, .back {
@@ -96,12 +115,13 @@ h1 {
   color: var(--cream);
   padding: 14px 27px;
   border-radius: 30px;
-  cursor: pointer;
   margin-top: 30px;
   letter-spacing: 1px;
 }
 
-.enter:active, .folder:active { transform: scale(.97); }
+.enter:active, .folder:active {
+  transform: scale(.97);
+}
 
 .footer {
   color: #947b7b;
@@ -144,7 +164,6 @@ h1 {
   border: 1px solid #71404a;
   border-radius: 16px;
   color: var(--cream);
-  cursor: pointer;
   transition: .25s;
 }
 
@@ -237,40 +256,79 @@ h1 {
   font-size: 24px;
 }
 
-@media(min-width:600px) {
-  .screen { padding-top: 65px; }
-  .folders { grid-template-columns: 1fr; }
+.secret {
+  text-align: center;
+  margin-top: 45px;
+}
+
+.secret p {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.letter-card {
+  padding: 28px;
+}
+
+.letter-card h2 {
+  font-size: 35px;
+}
+
+.letter-card p {
+  color: #cbb8b6;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.letter-card .gold {
+  color: var(--gold);
+}
+
+@media (min-width: 600px) {
+  .screen {
+    padding-top: 65px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- WELCOME SCREEN -->
+<!-- WELCOME -->
 <section id="welcome" class="screen active home">
   <div class="eyebrow">A NEW YEAR SURPRISE</div>
   <div class="heart">♡</div>
+
   <h1>a little<br>world of us.</h1>
+
   <p class="subtitle">
     three years, countless memories,<br>
     and one favourite person.
   </p>
-  <button class="enter" onclick="showScreen('home')">
+
+  <button class="enter" type="button" onclick="showScreen('home')">
     enter our little world →
   </button>
+
   <div class="footer">MADE WITH LOVE · JUST FOR YOU</div>
 </section>
 
-<!-- FOLDER HOME -->
+<!-- MAIN FOLDERS -->
 <section id="home" class="screen">
+
   <div class="header">
     <div class="eyebrow">OUR LITTLE COLLECTION</div>
     <h2>hello, my favourite person.</h2>
-    <p>Every little folder holds a piece of our story.<br>Take your time looking through them. ♡</p>
+    <p>
+      Every little folder holds a piece of our story.<br>
+      Take your time looking through them. ♡
+    </p>
   </div>
 
   <div class="folders">
-    <button class="folder" onclick="openFolder('best')">
+
+    <button class="folder" type="button" onclick="openFolder('best')">
       <span class="folder-icon">♡</span>
       <span>
         <span class="folder-title">best moments</span>
@@ -279,7 +337,7 @@ h1 {
       <span class="arrow">↗</span>
     </button>
 
-    <button class="folder" onclick="openFolder('meet')">
+    <button class="folder" type="button" onclick="openFolder('meet')">
       <span class="folder-icon">🎞</span>
       <span>
         <span class="folder-title">the days we met</span>
@@ -288,7 +346,7 @@ h1 {
       <span class="arrow">↗</span>
     </button>
 
-    <button class="folder" onclick="openFolder('crazy')">
+    <button class="folder" type="button" onclick="openFolder('crazy')">
       <span class="folder-icon">✧</span>
       <span>
         <span class="folder-title">crazy things</span>
@@ -296,37 +354,44 @@ h1 {
       </span>
       <span class="arrow">↗</span>
     </button>
+
   </div>
 
   <div class="closing">our story, our little universe. ♡</div>
-  <div style="text-align:center; margin-top:45px;">
-  <p style="color:#c9a477; font-size:12px; letter-spacing:2px;">
-    psst... there's one more thing.
-  </p>
-  <button class="enter" onclick="showScreen('letter')">
-    a little surprise for you ♡
-  </button>
+
+  <div class="secret">
+    <p>psst... there's one more thing.</p>
+    <button class="enter" type="button" onclick="showScreen('letter')">
+      a little surprise for you ♡
+    </button>
   </div>
+
 </section>
 
-<!-- MEMORY PAGES -->
+<!-- MEMORY GALLERY -->
 <section id="gallery" class="screen">
   <div class="memories">
-    <button class="back" onclick="showScreen('home')">← back to our folders</button>
+
+    <button class="back" type="button" onclick="showScreen('home')">
+      ← back to our folders
+    </button>
+
     <div class="header">
       <div class="eyebrow">A PIECE OF US</div>
       <h2 id="galleryTitle">best moments</h2>
-      <p id="gallerySubtitle">Some moments deserve to last forever.</p>
+      <p id="gallerySubtitle"></p>
     </div>
+
     <div id="memoryList"></div>
+
   </div>
 </section>
 
-</script>
-  
-  <section id="letter" class="screen">
+<!-- SECRET LETTER -->
+<section id="letter" class="screen">
   <div class="memories">
-    <button class="back" onclick="showScreen('home')">
+
+    <button class="back" type="button" onclick="showScreen('home')">
       ← back to our little world
     </button>
 
@@ -335,12 +400,11 @@ h1 {
       <h2>one last thing...</h2>
     </div>
 
-    <div class="memory" style="padding:28px;">
-      <p style="color:#c9a477; letter-spacing:2px;">
-        TO MY FAVOURITE PERSON,
-      </p>
+    <div class="memory letter-card">
 
-      <h2 style="font-size:35px;">my dearest Hasini,</h2>
+      <p class="gold">TO MY FAVOURITE PERSON,</p>
+
+      <h2>my dearest Hasini,</h2>
 
       <p>
         Three years, countless memories, and so many little
@@ -349,15 +413,11 @@ h1 {
         that means something to me.
       </p>
 
-      <br>
-
       <p>
         As we step into another year, I don't know what
         everything will look like, but I know that these
         memories will always have a special place in my heart.
       </p>
-
-      <br>
 
       <p>
         Thank you for being a part of my story.
@@ -365,18 +425,21 @@ h1 {
         countless little moments together.
       </p>
 
-      <br>
-
-      <h2 style="color:#d5ad89;">Happy New Year, my love. ♡</h2>
+      <h2 class="gold">Happy New Year, my love. ♡</h2>
 
       <p style="text-align:right; margin-top:25px;">
         yours, always.
       </p>
+
     </div>
   </div>
 </section>
-  <script>
+
+<!-- JAVASCRIPT: KEEP THIS AT THE BOTTOM -->
+<script>
+
 const folders = {
+
   best: {
     title: "best moments",
     subtitle: "Some moments deserve to last forever.",
@@ -427,43 +490,69 @@ const folders = {
       }
     ]
   }
+
 };
 
 function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+  const target = document.getElementById(id);
+
+  if (!target) {
+    alert("Page not found: " + id);
+    return;
+  }
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  target.classList.add("active");
   window.scrollTo(0, 0);
 }
 
 function openFolder(id) {
   const folder = folders[id];
-  document.getElementById('galleryTitle').textContent = folder.title;
-  document.getElementById('gallerySubtitle').textContent = folder.subtitle;
 
-  const list = document.getElementById('memoryList');
-  list.innerHTML = '';
+  if (!folder) return;
+
+  document.getElementById("galleryTitle").textContent = folder.title;
+  document.getElementById("gallerySubtitle").textContent = folder.subtitle;
+
+  const list = document.getElementById("memoryList");
+  list.innerHTML = "";
 
   folder.memories.forEach(memory => {
-    const card = document.createElement('div');
-    card.className = 'memory';
-    card.innerHTML = `
-      <div class="memory-date"></div>
-      <h3></h3>
-      <p></p>
-    `;
-    card.querySelector('.memory-date').textContent = memory.date;
-    card.querySelector('h3').textContent = memory.title;
-    card.querySelector('p').textContent = memory.text;
+
+    const card = document.createElement("div");
+    card.className = "memory";
+
+    const date = document.createElement("div");
+    date.className = "memory-date";
+    date.textContent = memory.date;
+
+    const title = document.createElement("h3");
+    title.textContent = memory.title;
+
+    const description = document.createElement("p");
+    description.textContent = memory.text;
+
+    card.appendChild(date);
+    card.appendChild(title);
+    card.appendChild(description);
+
     list.appendChild(card);
+
   });
 
-  const note = document.createElement('div');
-  note.className = 'placeholder';
-  note.innerHTML = '♡<br><br>Your photos and videos will live here.<br>We will add your real memories next.';
+  const note = document.createElement("div");
+  note.className = "placeholder";
+  note.innerHTML =
+    "♡<br><br>Your photos and videos will live here.<br>We will add your real memories next.";
+
   list.appendChild(note);
 
-  showScreen('gallery');
+  showScreen("gallery");
 }
+
 </script>
 
 </body>
