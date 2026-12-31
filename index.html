@@ -437,69 +437,51 @@ h1 {
 
 <!-- JAVASCRIPT: KEEP THIS AT THE BOTTOM -->
 <script>
-
 const folders = {
-
   best: {
-    title: "best moments",
-    subtitle: "Some moments deserve to last forever.",
-    memories: [
-      {
-        date: "ADD YOUR DATE HERE",
-        title: "a moment to remember",
-        text: "Write a little paragraph about this memory. What happened? Why does it mean so much to you?"
-      },
-      {
-        date: "ADD YOUR DATE HERE",
-        title: "one of my favourites",
-        text: "Add another memory here. Tell her what made that day special."
-      }
+    title: "my cutie",
+    subtitle: "A little collection of my favourite girl. ♡",
+    files: [
+      "Snapchat-913378483.mp4",
+      "Snapchat-1834076238.mp4",
+      "Screenshot_2026-12-31-21-46-40-70_965bbf4d18d205f782c6b8409c5773a4.jpg",
+      "Screenshot_2026-12-31-21-39-25-02_965bbf4d18d205f782c6b8409c5773a4.jpg",
+      "Screenshot_2026-12-31-21-33-43-79_965bbf4d18d205f782c6b8409c5773a4.jpg"
     ]
   },
 
   meet: {
     title: "the days we met",
-    subtitle: "Every meeting became a memory.",
-    memories: [
-      {
-        date: "ADD YOUR DATE HERE",
-        title: "that beautiful day",
-        text: "Write about the day you met. Add the little details that you still remember."
-      },
-      {
-        date: "ADD YOUR DATE HERE",
-        title: "another little moment",
-        text: "Add a description of another day you met."
-      }
+    subtitle: "Little moments, unforgettable days. ♡",
+    files: [
+      "Snapchat-793417796.mp4",
+      "Snapchat-2077104330.mp4",
+      "Snapchat-1947189234.mp4",
+      "Snapchat-162078687_exported_867.jpg",
+      "Snapchat-1536355502.mp4",
+      "Snapchat-1260113784.mp4",
+      "Screenshot_2026-12-31-21-36-22-40_965bbf4d18d205f782c6b8409c5773a4.jpg",
+      "Screenshot_2026-12-31-21-34-15-09_965bbf4d18d205f782c6b8409c5773a4.jpg",
+      "20260106_180856.mp4"
     ]
   },
 
   crazy: {
     title: "crazy things",
-    subtitle: "A little chaos, a lot of memories.",
-    memories: [
-      {
-        date: "ADD YOUR DATE HERE",
-        title: "what was i even thinking?",
-        text: "Write about something funny or crazy you did for her."
-      },
-      {
-        date: "ADD YOUR DATE HERE",
-        title: "only we understand",
-        text: "Add an inside joke or a funny story here."
-      }
+    subtitle: "A little chaos, a lot of memories. ♡",
+    files: [
+      "Snapchat-716360582.jpg",
+      "Screenshot_2026-12-31-23-21-13-09_965bbf4d18d205f782c6b8409c5773a4.jpg",
+      "IMG-20261224-WA0007.jpg",
+      "IMG-20261224-WA0005.jpg"
     ]
   }
-
 };
 
 function showScreen(id) {
   const target = document.getElementById(id);
 
-  if (!target) {
-    alert("Page not found: " + id);
-    return;
-  }
+  if (!target) return;
 
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
@@ -520,40 +502,38 @@ function openFolder(id) {
   const list = document.getElementById("memoryList");
   list.innerHTML = "";
 
-  folder.memories.forEach(memory => {
-
+  folder.files.forEach((filename, index) => {
     const card = document.createElement("div");
     card.className = "memory";
 
-    const date = document.createElement("div");
-    date.className = "memory-date";
-    date.textContent = memory.date;
+    const isVideo = /\.(mp4|webm|mov)$/i.test(filename);
+    const media = document.createElement(isVideo ? "video" : "img");
 
-    const title = document.createElement("h3");
-    title.textContent = memory.title;
+    media.src = "./" + encodeURIComponent(filename);
+    media.style.width = "100%";
+    media.style.display = "block";
+    media.style.borderRadius = "10px";
+    media.style.marginBottom = "12px";
 
-    const description = document.createElement("p");
-    description.textContent = memory.text;
+    if (isVideo) {
+      media.controls = true;
+      media.playsInline = true;
+      media.preload = "metadata";
+    } else {
+      media.alt = "Our memory " + (index + 1);
+      media.loading = "lazy";
+    }
 
-    card.appendChild(date);
-    card.appendChild(title);
-    card.appendChild(description);
+    const caption = document.createElement("p");
+    caption.textContent = isVideo
+      ? "a little moment to replay ♡"
+      : "a memory worth keeping ♡";
 
+    card.appendChild(media);
+    card.appendChild(caption);
     list.appendChild(card);
-
   });
-
-  const note = document.createElement("div");
-  note.className = "placeholder";
-  note.innerHTML =
-    "♡<br><br>Your photos and videos will live here.<br>We will add your real memories next.";
-
-  list.appendChild(note);
 
   showScreen("gallery");
 }
-
 </script>
-
-</body>
-</html>
