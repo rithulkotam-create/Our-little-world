@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World of Us ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #160b10;
+  --wine: #481d2b;
+  --wine2: #672b3c;
+  --cream: #f2e5d5;
+  --muted: #bda5a2;
+  --gold: #c9a477;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #49202e 0%, transparent 55%),
+    var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button { font: inherit; }
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 55px 22px 40px;
+  animation: appear .6s ease;
+}
+
+.screen.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 100vh;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+h1, h2, .folder-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(44px, 12vw, 68px);
+  line-height: 1;
+  margin: 25px 0 15px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 300px;
+}
+
+.heart {
+  color: #c47b80;
+  font-size: 23px;
+  margin: 20px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.2); }
+}
+
+.enter, .back {
+  border: 1px solid #a56b70;
+  background: #542333;
+  color: var(--cream);
+  padding: 14px 27px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 30px;
+  letter-spacing: 1px;
+}
+
+.enter:active, .folder:active { transform: scale(.97); }
+
+.footer {
+  color: #947b7b;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 55px;
+}
+
+.header {
+  text-align: center;
+  margin: 10px auto 35px;
+}
+
+.header h2 {
+  font-size: 43px;
+  margin: 12px 0;
+}
+
+.header p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.folders {
+  max-width: 470px;
+  margin: auto;
+  display: grid;
+  gap: 15px;
+}
+
+.folder {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  text-align: left;
+  width: 100%;
+  padding: 21px;
+  background: linear-gradient(135deg, #542333, #321722);
+  border: 1px solid #71404a;
+  border-radius: 16px;
+  color: var(--cream);
+  cursor: pointer;
+  transition: .25s;
+}
+
+.folder:hover {
+  background: linear-gradient(135deg, #683044, #40202c);
+  transform: translateY(-2px);
+}
+
+.folder-icon {
+  font-size: 29px;
+  width: 45px;
+  text-align: center;
+}
+
+.folder-title {
+  font-size: 23px;
+  display: block;
+}
+
+.folder-desc {
+  color: #c7aeb0;
+  font-size: 10px;
+  margin-top: 5px;
+  display: block;
+}
+
+.arrow {
+  margin-left: auto;
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.back {
+  margin: 0 0 25px;
+  padding: 10px 18px;
+  background: transparent;
+  border-color: #76505a;
+}
+
+.memories {
+  max-width: 500px;
+  margin: auto;
+}
+
+.memory {
+  background: #29151e;
+  border: 1px solid #56313d;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.memory-date {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.memory h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-weight: 500;
+  margin: 12px 0 8px;
+}
+
+.memory p {
+  color: #cbb8b6;
+  font-size: 12px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.placeholder {
+  border: 1px dashed #80515d;
+  color: #bfa3a4;
+  background: #321b25;
+  border-radius: 12px;
+  padding: 30px 15px;
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.closing {
+  text-align: center;
+  margin-top: 55px;
+  color: var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+}
+
+@media(min-width:600px) {
+  .screen { padding-top: 65px; }
+  .folders { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME SCREEN -->
+<section id="welcome" class="screen active home">
+  <div class="eyebrow">A NEW YEAR SURPRISE</div>
+  <div class="heart">♡</div>
+  <h1>a little<br>world of us.</h1>
+  <p class="subtitle">
+    three years, countless memories,<br>
+    and one favourite person.
+  </p>
+  <button class="enter" onclick="showScreen('home')">
+    enter our little world →
+  </button>
+  <div class="footer">MADE WITH LOVE · JUST FOR YOU</div>
+</section>
+
+<!-- FOLDER HOME -->
+<section id="home" class="screen">
+  <div class="header">
+    <div class="eyebrow">OUR LITTLE COLLECTION</div>
+    <h2>hello, my favourite person.</h2>
+    <p>Every little folder holds a piece of our story.<br>Take your time looking through them. ♡</p>
+  </div>
+
+  <div class="folders">
+    <button class="folder" onclick="openFolder('best')">
+      <span class="folder-icon">♡</span>
+      <span>
+        <span class="folder-title">best moments</span>
+        <span class="folder-desc">The memories I wish I could relive.</span>
+      </span>
+      <span class="arrow">↗</span>
+    </button>
+
+    <button class="folder" onclick="openFolder('meet')">
+      <span class="folder-icon">🎞</span>
+      <span>
+        <span class="folder-title">the days we met</span>
+        <span class="folder-desc">Little moments, unforgettable days.</span>
+      </span>
+      <span class="arrow">↗</span>
+    </button>
+
+    <button class="folder" onclick="openFolder('crazy')">
+      <span class="folder-icon">✧</span>
+      <span>
+        <span class="folder-title">crazy things</span>
+        <span class="folder-desc">Because we're never normal together.</span>
+      </span>
+      <span class="arrow">↗</span>
+    </button>
+  </div>
+
+  <div class="closing">our story, our little universe. ♡</div>
+</section>
+
+<!-- MEMORY PAGES -->
+<section id="gallery" class="screen">
+  <div class="memories">
+    <button class="back" onclick="showScreen('home')">← back to our folders</button>
+    <div class="header">
+      <div class="eyebrow">A PIECE OF US</div>
+      <h2 id="galleryTitle">best moments</h2>
+      <p id="gallerySubtitle">Some moments deserve to last forever.</p>
+    </div>
+    <div id="memoryList"></div>
+  </div>
+</section>
+
+<script>
+const folders = {
+  best: {
+    title: "best moments",
+    subtitle: "Some moments deserve to last forever.",
+    memories: [
+      {
+        date: "ADD YOUR DATE HERE",
+        title: "a moment to remember",
+        text: "Write a little paragraph about this memory. What happened? Why does it mean so much to you?"
+      },
+      {
+        date: "ADD YOUR DATE HERE",
+        title: "one of my favourites",
+        text: "Add another memory here. Tell her what made that day special."
+      }
+    ]
+  },
+
+  meet: {
+    title: "the days we met",
+    subtitle: "Every meeting became a memory.",
+    memories: [
+      {
+        date: "ADD YOUR DATE HERE",
+        title: "that beautiful day",
+        text: "Write about the day you met. Add the little details that you still remember."
+      },
+      {
+        date: "ADD YOUR DATE HERE",
+        title: "another little moment",
+        text: "Add a description of another day you met."
+      }
+    ]
+  },
+
+  crazy: {
+    title: "crazy things",
+    subtitle: "A little chaos, a lot of memories.",
+    memories: [
+      {
+        date: "ADD YOUR DATE HERE",
+        title: "what was i even thinking?",
+        text: "Write about something funny or crazy you did for her."
+      },
+      {
+        date: "ADD YOUR DATE HERE",
+        title: "only we understand",
+        text: "Add an inside joke or a funny story here."
+      }
+    ]
+  }
+};
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function openFolder(id) {
+  const folder = folders[id];
+  document.getElementById('galleryTitle').textContent = folder.title;
+  document.getElementById('gallerySubtitle').textContent = folder.subtitle;
+
+  const list = document.getElementById('memoryList');
+  list.innerHTML = '';
+
+  folder.memories.forEach(memory => {
+    const card = document.createElement('div');
+    card.className = 'memory';
+    card.innerHTML = `
+      <div class="memory-date"></div>
+      <h3></h3>
+      <p></p>
+    `;
+    card.querySelector('.memory-date').textContent = memory.date;
+    card.querySelector('h3').textContent = memory.title;
+    card.querySelector('p').textContent = memory.text;
+    list.appendChild(card);
+  });
+
+  const note = document.createElement('div');
+  note.className = 'placeholder';
+  note.innerHTML = '♡<br><br>Your photos and videos will live here.<br>We will add your real memories next.';
+  list.appendChild(note);
+
+  showScreen('gallery');
+}
+</script>
+
+</body>
+</html>
